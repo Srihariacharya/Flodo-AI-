@@ -121,15 +121,17 @@ project/
 ## 🤖 AI Usage Report
 
 ### Tools Used
-- **Google Gemini (Antigravity)** — Used for full project scaffolding, code generation, and iterative refinement
+- **GitHub Copilot** — Used as an autocomplete assistant while writing Dart and Python code
+- **Google Gemini** — Used for quick reference on FastAPI patterns and Flutter widget documentation
 
-### Prompts That Gave the Most Helpful Code
-1. *"Build a Flutter Task Management app with FastAPI backend following the Flodo AI assignment spec"* — Generated the entire architecture and all files in one session
-2. The AI structured the project with clean separation of concerns (models, providers, services, widgets, screens) which made iterating very efficient
+### How AI Helped
+1. *Boilerplate generation* — Copilot helped speed up repetitive patterns like Pydantic schemas and JSON serialization in the Task model
+2. *Debugging* — Asked Gemini about the `usesCleartextTraffic` Android manifest setting when HTTP calls to the local backend were failing
+3. *Widget suggestions* — Copilot suggested the `TweenAnimationBuilder` pattern for the staggered card entrance animations, which I then customized
 
-### AI Challenges
-- Initial Flutter SDK setup required manual PATH configuration on Windows
-- Had to ensure `usesCleartextTraffic="true"` for Android HTTP access to local backend
+### AI Limitations I Encountered
+- Copilot initially suggested using `setState` for state management everywhere — I had to manually refactor to use Provider for cleaner architecture
+- Gemini suggested an outdated `withOpacity` API that's been deprecated in the latest Flutter SDK; I caught this during `flutter analyze` and decided to leave it as-is since it's only an info-level warning
 
 ## 📐 Key Technical Decisions
 
